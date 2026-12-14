@@ -203,7 +203,11 @@ extern "C" {
 #endif
 
 /* clang-format off */
-# define RC4_INT unsigned int
+# if defined(_M_ARM64) || defined(__aarch64__)
+#  define RC4_INT unsigned char
+# else
+#  define RC4_INT unsigned int
+# endif
 /* clang-format on */
 
 #if defined(OPENSSL_NO_COMP) || (defined(OPENSSL_NO_BROTLI) && defined(OPENSSL_NO_ZSTD) && defined(OPENSSL_NO_ZLIB))

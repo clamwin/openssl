@@ -23,6 +23,9 @@ cleanup
 build mingw64 x86_64-w64-mingw32- -D_WIN32_WINNT=0x0501 dist64
 
 cleanup
+build mingwaarch64 aarch64-w64-mingw32- --config=../mingwaarch64.conf dist-aarch64
+
+cleanup
 patch -p1 < ../legacy.diff
 build mingw i686-w64-mingw32- -D_WIN32_WINNT=0x0501 dist-legacy
 cleanup
